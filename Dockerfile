@@ -8,7 +8,7 @@ COPY . ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /out/cloudflare-ddns ./cmd/cloudflare-ddns
 
-FROM --platform=$BUILDPLATFORM alpine:3.24.4 AS rootfs
+FROM --platform=$BUILDPLATFORM alpine:3.25.0 AS rootfs
 RUN apk add --no-cache ca-certificates \
  && mkdir -m 1777 /scratch-tmp
 
